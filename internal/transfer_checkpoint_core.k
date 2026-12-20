@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_checkpoint_core;
 import std;
 
 fn seal_checkpoint(file_id: u64, file_size: i64, offset: i64, chunk_sz: i64, running_crc: u64) -> u64 {

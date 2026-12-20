@@ -1,6 +1,6 @@
 namespace transfer_checkpoint;
 import std;
-import .internal.core;
+import .internal.transfer_checkpoint_core;
 
 struct Checkpoint {
     file_id:     u64 = 0,
@@ -28,7 +28,7 @@ fn checkpoint_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn create_checkpoint(file_id: u64, file_size: i64, offset: i64, chunk_sz: i64, running_crc: u64) -> Checkpoint {
-    let s = core::seal_checkpoint(file_id, file_size, offset, chunk_sz, running_crc);
+    let s = transfer_checkpoint_core::seal_checkpoint(file_id, file_size, offset, chunk_sz, running_crc);
     return Checkpoint {
         file_id:     file_id,
         file_size:   file_size,
@@ -46,7 +46,7 @@ fn resume_from(cp: Checkpoint) -> ResumePlan {
     if cp.offset < cp.file_size && (cp.offset % cp.chunk_sz) != 0 {
         return ResumePlan { ok: false, rc: 2, .. };
     }
-    let expected_seal = core::seal_checkpoint(cp.file_id, cp.file_size, cp.offset, cp.chunk_sz, cp.running_crc);
+    let expected_seal = transfer_checkpoint_core::seal_checkpoint(cp.file_id, cp.file_size, cp.offset, cp.chunk_sz, cp.running_crc);
     let seal = cp.seal;
     if seal != expected_seal {
         return ResumePlan { ok: false, rc: 3, .. };
