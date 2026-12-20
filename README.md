@@ -1,6 +1,6 @@
 # k-transfer-checkpoint
 
-K0515 · 传输检查点 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0515 · 传输检查点 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 传输检查点持久化与完整性恢复：校验偏移对齐、文件总长及检查点防篡改密封哈希，损坏检查点拒绝续传。
 
@@ -11,7 +11,7 @@ K0515 · 传输检查点 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_checkpoint;`：
 
 ```sh
-k add kense-labs/k-transfer-checkpoint --version "^0.1.0"
+k add kense-labs/k-transfer-checkpoint --version "^0.1.1"
 k lock
 k audit
 ```
