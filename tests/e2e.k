@@ -25,5 +25,12 @@ fn main() {
     // 03: zero-byte file checkpoint
     let cp0 = transfer_checkpoint::create_checkpoint(1, 0, 0, 64, 0);
     assert(transfer_checkpoint::resume_from(cp0).completed);
+    // diagnostic coverage
+    assert(transfer_checkpoint::checkpoint_diagnostic(0) == "ok");
+    assert(transfer_checkpoint::checkpoint_diagnostic(1) == "invalid_checkpoint_bounds");
+    assert(transfer_checkpoint::checkpoint_diagnostic(2) == "checkpoint_offset_unaligned");
+    assert(transfer_checkpoint::checkpoint_diagnostic(3) == "checkpoint_seal_corrupted");
+    assert(transfer_checkpoint::checkpoint_diagnostic(99) == "unknown_checkpoint_error");
+    assert(transfer_checkpoint::checkpoint_diagnostic(-1) == "unknown_checkpoint_error");
     print("E2E OK");
 }
