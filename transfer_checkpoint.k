@@ -19,7 +19,7 @@ struct ResumePlan {
     completed:       bool = false,
 }
 
-fn checkpoint_diagnostic(rc: i64) -> const u8[:] {
+inline fn checkpoint_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_checkpoint_bounds"; }
     if rc == 2 { return "checkpoint_offset_unaligned"; }
@@ -27,7 +27,7 @@ fn checkpoint_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_checkpoint_error";
 }
 
-fn create_checkpoint(file_id: u64, file_size: i64, offset: i64, chunk_sz: i64, running_crc: u64) -> Checkpoint {
+inline fn create_checkpoint(file_id: u64, file_size: i64, offset: i64, chunk_sz: i64, running_crc: u64) -> Checkpoint {
     let s = transfer_checkpoint_core::seal_checkpoint(file_id, file_size, offset, chunk_sz, running_crc);
     return Checkpoint {
         file_id:     file_id,
@@ -39,7 +39,7 @@ fn create_checkpoint(file_id: u64, file_size: i64, offset: i64, chunk_sz: i64, r
     };
 }
 
-fn resume_from(cp: Checkpoint) -> ResumePlan {
+inline fn resume_from(cp: Checkpoint) -> ResumePlan {
     if cp.file_id == 0 || cp.file_size < 0 || cp.chunk_sz < 1 || cp.offset < 0 || cp.offset > cp.file_size {
         return ResumePlan { ok: false, rc: 1, .. };
     }
